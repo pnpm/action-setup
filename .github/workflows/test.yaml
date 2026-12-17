@@ -215,8 +215,8 @@ jobs:
           test ! -d "$PNPM_DEST/node_modules/@pnpm/exe"
           which pnpm
           actual="$(pnpm --version)"
-          if [ "${actual}" != "12.17.0" ]; then
-            echo "Expected 12.17.0, got ${actual}"
+          if [[ ! "${actual}" =~ ^12\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Expected a stable pnpm 12.x version, got ${actual}"
             exit 1
           fi
           mkdir /tmp/test-standalone

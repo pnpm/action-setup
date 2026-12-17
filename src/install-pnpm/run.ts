@@ -7,7 +7,7 @@ import path from 'path'
 import util from 'util'
 import { Inputs } from '../inputs'
 import { parse as parseYaml } from 'yaml'
-import { satisfies, subset, validRange } from 'semver'
+import { subset, validRange } from 'semver'
 import pnpmLock from './bootstrap/pnpm-lock.json'
 import exeLock from './bootstrap/exe-lock.json'
 import nativeLock from './bootstrap/native-lock.json'
@@ -106,7 +106,7 @@ export async function runSelfInstaller(inputs: Inputs): Promise<SelfInstallerRes
       : path.join(dest, 'node_modules', 'pnpm', 'bin', 'pnpm.mjs')
   const bootstrapVersion = native ? bootstrapNativeVersion : standalone ? bootstrapExeVersion : bootstrapPnpmVersion
 
-  if (targetVersion === bootstrapVersion || (native && satisfies(bootstrapVersion, targetVersion))) {
+  if (targetVersion === bootstrapVersion) {
     return { exitCode: 0, binDest: pnpmHome }
   }
 
